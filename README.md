@@ -197,6 +197,13 @@ featuredImage = "/images/myimage.png"  # optional hero image
 project = false                # if true, the post is treated as a project 
 ```
 
+### After-content hook
+
+`layouts/partials/post/after-content.html` renders right after a post's body,
+before the series box, related posts and prev/next links. It is empty in the
+theme. Create the same file in your site to add something to every post - a
+support link, a newsletter signup, a comments box.
+
 ### Customizing colors
 
 The accent and surface tokens live in
