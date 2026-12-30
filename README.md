@@ -125,6 +125,7 @@ pagination.pagerSize = 10
   hideToc = false
 
   front_page_content = ["posts"]       # which sections show on the home page
+  list_summaries = false               # show post summaries in section lists (/posts/) and tag/series lists (the home page always shows them)
 
   menu = [
     {Name = "posts", URL = "/posts/", HasChildren = false},
