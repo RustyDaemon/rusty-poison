@@ -326,6 +326,67 @@
     font-family: var(--font-mono);
   }
 
+  /* Mini prompt behind the "~" (params.prompt_home_url) */
+  .home-tilde {
+    color: inherit;
+    text-decoration: none;
+    /* A bigger target than one character, without moving the text */
+    padding: 0.4rem;
+    margin: -0.4rem;
+  }
+  .home-tilde:hover,
+  .home-tilde:focus-visible {
+    color: var(--color-panel-fg);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .home-cmd {
+    color: var(--color-panel-fg);
+  }
+  .home-ask {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--color-panel-muted);
+  }
+  .home-ask > span {
+    display: block;
+  }
+  .home-choices a,
+  .home-choices button {
+    padding: 0.1rem 0.35rem;
+    border: 0;
+    background: none;
+    color: var(--color-panel-fg);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .home-choices a:hover,
+  .home-choices a:focus-visible,
+  .home-choices button:hover,
+  .home-choices button:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-panel);
+    outline: none;
+  }
+  .home-caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.1em;
+    margin-left: 0.5rem;
+    vertical-align: text-bottom;
+    background: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-caret {
+      animation: home-caret-blink 1s steps(1) infinite;
+    }
+  }
+  @keyframes home-caret-blink {
+    50% { opacity: 0; }
+  }
+
   /* Mobile: collapse panel into a slim header with a hamburger.
      Placed AFTER the panel-brand defaults so these overrides win at mobile widths. */
   @media (max-width: 55.99em) {

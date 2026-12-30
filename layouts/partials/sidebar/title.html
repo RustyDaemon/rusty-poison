@@ -1,10 +1,26 @@
+{{/* With params.prompt_home_url set, the "~" in the prompt opens a mini shell
+     prompt that offers to `cd ~` to that site (assets/js/home-prompt.js).
+     Without JavaScript it is a plain link there. */}}
 <div class="panel-brand">
     {{ with (or .Site.Params.remote_brand_image .Site.Params.brand_image) }}
         <a href="{{ $.Site.BaseURL }}" aria-label="Home">
             <img src="{{ . }}" alt="{{ $.Site.Params.brand | default $.Site.Title }}" width="60" height="60">
         </a>
     {{ end }}
-    <div class="prompt">{{ .Site.Params.prompt | default "~/rustydaemon $" }}</div>
+    {{ $prompt := .Site.Params.prompt | default "~/rustydaemon $" }}
+    {{ $homeURL := .Site.Params.prompt_home_url }}
+    {{ if and $homeURL (hasPrefix $prompt "~") }}
+    {{ $host := (urls.Parse $homeURL).Host }}
+    <div class="prompt" data-home-prompt>
+        <a class="home-tilde" href="{{ $homeURL }}" title="cd ~" aria-label="Go to {{ $host }}" data-home-open>~</a>{{ strings.TrimPrefix "~" $prompt }} <span class="home-cmd" data-home-cmd aria-hidden="true"></span>
+        <div class="home-ask" role="group" aria-label="Leave this site for {{ $host }}?" data-home-ask hidden>
+            <span>go to {{ $host }}?</span>
+            <span class="home-choices">[<a href="{{ $homeURL }}" aria-label="Yes" data-home-yes>Y</a>/<button type="button" aria-label="No" data-home-no>n</button>]<span class="home-caret" aria-hidden="true"></span></span>
+        </div>
+    </div>
+    {{ else }}
+    <div class="prompt">{{ $prompt }}</div>
+    {{ end }}
     {{ with (or .Site.Params.brand .Site.Title) }}
         <div class="panel-brand-title"><a href="{{ $.Site.BaseURL }}">{{ . }}</a></div>
     {{ end }}

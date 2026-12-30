@@ -119,6 +119,7 @@ pagination.pagerSize = 10
   tagline = "// short tagline"         # appears under the website name in the sidebar
   copyright_start_year = 2016          # optional, shows "2016–<current year>" in the footer
   prompt = "~/you $"                   # prompt shown above the website name in the sidebar
+  prompt_home_url = "https://example.com/" # optional, makes the "~" in the prompt a mini `cd ~` prompt leading there
   favicon = "/favicon.png"
   showDarkLight = true                 # show topbar theme toggle
   hideToc = false

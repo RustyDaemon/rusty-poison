@@ -13,6 +13,10 @@
   (resources.Get "js/search.js")
 }}
 
+{{ if .Site.Params.prompt_home_url }}
+  {{ $modules = $modules | append (resources.Get "js/home-prompt.js") }}
+{{ end }}
+
 {{ if not .Site.Params.hideToc }}
   {{ $modules = $modules | append (resources.Get "js/toc.js") }}
 {{ end }}
